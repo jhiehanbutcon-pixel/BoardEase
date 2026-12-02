@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardEase | Sign In</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <main class="auth-container">
+        <section class="auth-card">
+            <h1>BoardEase</h1>
+            <p class="subtitle">Boarding House Rental System</p>
+
+            <form id="loginForm">
+                <label>Username or Email</label>
+                <input type="text" id="login_username" placeholder="Enter username or email" required>
+
+                <label>Password</label>
+                <input type="password" id="login_password" placeholder="Enter your password" required>
+
+                <button type="submit">Sign In</button>
+                <p id="message"></p>
+            </form>
+
+            <p class="switch-page">
+                Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+        </section>
+    </main>
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardEase | Rental Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <div>
+                <h2>BoardEase</h2>
+                <p>Rental Management</p>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#properties" class="nav-link" data-page="properties">
+                <span>⌂</span> Properties
+            </a>
+
+            <a href="#tenants" class="nav-link" data-page="tenants">
+                <span>♙</span> Tenants
+            </a>
+
+            <a href="#payments" class="nav-link" data-page="payments">
+                <span>₱</span> Payments
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>BoardEase System</p>
+            <small>Boarding House Management</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Welcome to your rental management overview.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD VIEW -->
+        <section id="dashboard" class="page-view">
+
+            <div class="welcome-banner">
+                <div>
+                    <h2>Welcome to BoardEase!</h2>
+                    <p>Here's what's happening with your boarding house business.</p>
+                </div>
+                <div class="welcome-icon">🏡</div>
+            </div>
+
+            <div class="section-heading">
+                <h2>Overview</h2>
+                <p>Summary of your rental management system</p>
+            </div>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Properties</span>
+                        <div class="stat-icon red">⌂</div>
+                    </div>
+                    <h2 id="totalProperties">0</h2>
+                    <p>Registered properties</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Available Rooms</span>
+                        <div class="stat-icon green">▦</div>
+                    </div>
+                    <h2 id="availableRooms">0</h2>
+                    <p>Rooms available for rent</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tenants</span>
+                        <div class="stat-icon blue">♙</div>
+                    </div>
+                    <h2 id="totalTenants">0</h2>
+                    <p>Registered tenants</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Payments</span>
+                        <div class="stat-icon orange">₱</div>
+                    </div>
+                    <h2 id="pendingPayments">0</h2>
+                    <p>Payments awaiting completion</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-note">
+                <h3>Quick Navigation</h3>
+                <p>Use the sidebar menu to manage your properties, tenants, and rental payments.</p>
+            </div>
+
+        </section>
+
+        <!-- PROPERTIES VIEW -->
+        <section id="properties" class="page-view hidden">
+            <div class="section-header">
+                <div>
+                    <h2>Boarding House Properties</h2>
+                    <p>Manage your boarding house listings.</p>
+                </div>
+
+                <button onclick="addProperty()" class="add-button">
+                    + Add Property
+                </button>
+            </div>
+
+            <div id="propertyList" class="property-grid">
+                <p class="loading-message">Loading properties...</p>
+            </div>
+        </section>
+
+        <!-- TENANTS VIEW -->
+        <section id="tenants" class="page-view hidden">
+            <div class="section-header">
+                <div>
+                    <h2>Tenant Management</h2>
+                    <p>View and manage registered tenants.</p>
+                </div>
+
+                <button onclick="addTenant()" class="add-button">
+                    + Add Tenant
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tenant ID</th>
+                            <th>Full Name</th>
+                            <th>Contact Number</th>
+                            <th>Room</th>
+                            <th>Monthly Rent</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tenantTableBody">
+                        <tr>
+                            <td colspan="5">Loading tenants...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PAYMENTS VIEW -->
+        <section id="payments" class="page-view hidden">
+            <div class="section-header">
+                <div>
+                    <h2>Payment Tracking</h2>
+                    <p>Monitor tenant rental payments.</p>
+                </div>
+
+                <button onclick="addPayment()" class="add-button">
+                    + Add Payment
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Tenant ID</th>
+                            <th>Amount</th>
+                            <th>Payment Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentTableBody">
+                        <tr>
+                            <td colspan="5">Loading payments...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 BoardEase. Boarding House Rental Management System.
+        </footer>
+
+    </main>
+</div>
+
+<script src="auth.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
