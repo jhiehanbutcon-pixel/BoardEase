@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardEase | Login</title>
+    <link rel="stylesheet" href="/BoardEase/css/auth.css">
+</head>
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <div class="auth-brand">
+            <div class="auth-logo">B</div>
+            <h1>BoardEase</h1>
+            <p>Boarding House Rental Management System</p>
+        </div>
+
+        <div class="auth-heading">
+            <h2>Welcome Back!</h2>
+            <p>Login to access your administrator dashboard.</p>
+        </div>
+
+        <div id="form-message" role="alert"></div>
+
+        <form action="login.php" method="POST">
+
+            <label for="login_identifier">Username or Email</label>
+            <input
+                type="text"
+                id="login_identifier"
+                name="login_identifier"
+                placeholder="Enter your username or email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Login to Account</button>
+
+        </form>
+
+        <p class="auth-register">
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </p>
+
+        <div class="auth-footer">
+            © 2026 BoardEase. All rights reserved.
+        </div>
+
+    </main>
+
+    <script src="/BoardEase/js/script.js"></script>
+</body>
+</html>

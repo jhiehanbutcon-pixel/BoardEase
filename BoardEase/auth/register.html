@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardEase | Register</title>
+    <link rel="stylesheet" href="/BoardEase/css/auth.css">
+</head>
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <div class="auth-brand">
+            <div class="auth-logo">B</div>
+            <h1>BoardEase</h1>
+            <p>Boarding House Rental Management System</p>
+        </div>
+
+        <div class="auth-heading">
+            <h2>Create Your Account</h2>
+            <p>Register your administrator account to get started.</p>
+        </div>
+
+        <div id="form-message" role="alert"></div>
+
+        <form action="register.php" method="POST">
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                minlength="3"
+                maxlength="30"
+                autocomplete="username"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email address"
+                maxlength="100"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <label for="confirm_password">Confirm Password</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Confirm your password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit">Create Administrator Account</button>
+
+        </form>
+
+        <p class="auth-register">
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </p>
+
+        <div class="auth-footer">
+            © 2026 BoardEase. All rights reserved.
+        </div>
+
+    </main>
+
+    <script src="/BoardEase/js/script.js"></script>
+</body>
+</html>
